@@ -1,0 +1,118 @@
+package com.oreminedimension.world;
+
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.BiConsumer;
+import java.util.stream.Stream;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
+import net.minecraft.world.level.levelgen.NoiseColumn;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.blending.Blender;
+import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
+import net.minecraft.world.level.levelgen.structure.StructureSet;
+
+/**
+ * Minecraft 26.4+ adapter for {@link CraterTerrain}.
+ */
+public class CraterChunkGenerator extends ChunkGenerator {
+    public static final MapCodec<CraterChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            BiomeSource.CODEC.fieldOf("biome_source").forGetter(generator -> generator.biomeSource),
+            CraterTerrain.Settings.CODEC.forGetter(generator -> generator.terrain.settings())
+    ).apply(instance, CraterChunkGenerator::new));
+
+    private final CraterTerrain terrain;
+
+    public CraterChunkGenerator(BiomeSource biomeSource, CraterTerrain.Settings settings) {
+        super(biomeSource);
+        this.terrain = new CraterTerrain(settings);
+    }
+
+    public CraterTerrain terrain() {
+        return this.terrain;
+    }
+
+    @Override
+    protected MapCodec<? extends ChunkGenerator> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public ChunkGeneratorStructureState createState(HolderLookup<StructureSet> structureSets, RandomState randomState, long levelSeed) {
+        // No structures at all in the OreMine dimensions, exactly like a flat world.
+        return ChunkGeneratorStructureState.createForFlat(randomState, levelSeed, this.getOrigin(randomState), this.biomeSource, Stream.empty());
+    }
+
+    @Override
+    public int getMinY() {
+        return CraterTerrain.MIN_Y;
+    }
+
+    @Override
+    public int getGenDepth() {
+        return CraterTerrain.GEN_DEPTH;
+    }
+
+    @Override
+    public int getSeaLevel() {
+        return Math.clamp(this.terrain.settings().lavaLevel(), CraterTerrain.MIN_Y, CraterTerrain.MAX_Y);
+    }
+
+    @Override
+    public int getSpawnHeight(LevelHeightAccessor heightAccessor) {
+        return this.terrain.surfaceHeight(0, 0) + 2;
+    }
+
+    @Override
+    public void spawnOriginalMobs(WorldGenRegion worldGenRegion) {
+        // Hostile and passive mobs are disabled in the OreMine dimensions.
+    }
+
+    @Override
+    public void addDebugScreenInfo(BiConsumer<String, String> addFact, RandomState randomState, BlockPos feetPos, SamplerContext samplerContext) {
+        addFact.accept("OreMine", "crater generator, surface=" + this.terrain.surfaceHeight(feetPos.getX(), feetPos.getZ()));
+    }
+
+    @Override
+    public CompletableFuture<ChunkAccess> buildTerrain(
+            ChunkAccess chunk,
+            Blender blender,
+            RandomState randomState,
+            StructureManager structureManager,
+            WorldGenRegion worldGenRegion,
+            Set<Holder<Biome>> possibleBiomes
+    ) {
+        this.terrain.fillChunk(chunk);
+        return CompletableFuture.completedFuture(chunk);
+    }
+
+    @Override
+    public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor heightAccessor, RandomState randomState) {
+        int minY = heightAccessor.getMinY();
+        NoiseColumn column = new NoiseColumn(minY, heightAccessor.getHeight());
+        int surface = this.terrain.surfaceHeight(x, z);
+        int lavaLevel = this.terrain.settings().lavaLevel();
+        for (int y = minY; y <= surface; y++) {
+            column.setSolid(y);
+        }
+        if (lavaLevel > minY) {
+            for (int y = surface + 1; y <= Math.min(lavaLevel, minY + heightAccessor.getHeight() - 1); y++) {
+                column.setFluid(y, Blocks.LAVA.defaultBlockState());
+            }
+        }
+        return column;
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:ancient_debris",
+    "C": "minecraft:crying_obsidian",
+    "D": "minecraft:diamond",
+    "E": "minecraft:ender_pearl",
+    "P": "minecraft:netherite_pickaxe",
+    "S": "minecraft:nether_star"
+  },
+  "pattern": [
+    "EPE",
+    "DSD",
+    "ACA"
+  ],
+  "result": {
+    "id": "oremine_dimension:beacon_vector",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "item.oremine_dimension.beacon_vector": "Вектор-маяк",
+  "tooltip.oremine_dimension.beacon_vector": "ПКМ — открыть меню выбора планеты",
+  "tooltip.oremine_dimension.beacon_vector.bound": "Привязан к экспедиции — ПКМ, чтобы вернуться домой",
+  "biome.oremine_dimension.mars": "Пустоши Марса",
+  "biome.oremine_dimension.moon": "Равнины Луны",
+  "dimension.oremine_dimension.mars": "Марс",
+  "dimension.oremine_dimension.moon": "Луна",
+  "gui.oremine_dimension.select_planet": "Вектор-маяк — выбор планеты",
+  "gui.oremine_dimension.planet.mars": "Марс",
+  "gui.oremine_dimension.planet.moon": "Луна",
+  "gui.oremine_dimension.leave.title": "Вы точно хотите покинуть %s?",
+  "gui.oremine_dimension.yes": "Да",
+  "gui.oremine_dimension.no": "Нет",
+  "message.oremine_dimension.on_cooldown": "Вектор-маяк перезаряжается. Подождите %s до следующего полёта.",
+  "message.oremine_dimension.warn5": "Внимание! До принудительной эвакуации осталось 5 минут!",
+  "message.oremine_dimension.warn3": "Осталось 3 минуты до возврата в мир!",
+  "message.oremine_dimension.evacuated": "Время вышло! Принудительная эвакуация в ваш мир.",
+  "message.oremine_dimension.left_planet": "Вы вернулись в свой мир. Откат Вектор-маяка: %s.",
+  "message.oremine_dimension.arrived": "Добро пожаловать на %s! Время экспедиции: 25:00.",
+  "message.oremine_dimension.actionbar": "%s  |  осталось %s",
+  "message.oremine_dimension.already_on_planet": "Вы уже в экспедиции."
+}

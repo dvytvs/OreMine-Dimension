@@ -1,0 +1,61 @@
+{
+  "type": "oremine_dimension:mars",
+  "generator": {
+    "type": "oremine_dimension:crater",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "oremine_dimension:mars"
+    },
+    "base_height": 86,
+    "height_variation": 28,
+    "lava_level": 24,
+    "crater_scale": 190.0,
+    "crater_depth": 78.0,
+    "canyon_scale": 320.0,
+    "canyon_depth": 46.0,
+    "strata": [
+      "minecraft:netherrack",
+      "minecraft:blackstone",
+      "minecraft:basalt",
+      "minecraft:netherrack",
+      "minecraft:blackstone"
+    ],
+    "strata_thickness": 9,
+    "bedrock": "minecraft:bedrock",
+    "seed": 42071337,
+    "ores": [
+      {
+        "veins": 6,
+        "size": 10,
+        "min_y": -60,
+        "max_y": 130,
+        "targets": [
+          {
+            "state": "minecraft:ancient_debris",
+            "replaceable": [
+              "minecraft:netherrack",
+              "minecraft:blackstone",
+              "minecraft:basalt"
+            ]
+          }
+        ]
+      },
+      {
+        "veins": 8,
+        "size": 12,
+        "min_y": -60,
+        "max_y": 130,
+        "targets": [
+          {
+            "state": "minecraft:nether_gold_ore",
+            "replaceable": [
+              "minecraft:netherrack",
+              "minecraft:blackstone",
+              "minecraft:basalt"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

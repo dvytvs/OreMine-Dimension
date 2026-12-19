@@ -1,0 +1,23 @@
+{
+  "item.oremine_dimension.beacon_vector": "Beacon Vector",
+  "tooltip.oremine_dimension.beacon_vector": "Right click to open the planet menu",
+  "tooltip.oremine_dimension.beacon_vector.bound": "Linked to an expedition - right click to go home",
+  "biome.oremine_dimension.mars": "Mars Wastelands",
+  "biome.oremine_dimension.moon": "Moon Plains",
+  "dimension.oremine_dimension.mars": "Mars",
+  "dimension.oremine_dimension.moon": "Moon",
+  "gui.oremine_dimension.select_planet": "Beacon Vector - Select a planet",
+  "gui.oremine_dimension.planet.mars": "Mars",
+  "gui.oremine_dimension.planet.moon": "Moon",
+  "gui.oremine_dimension.leave.title": "Are you sure you want to leave %s?",
+  "gui.oremine_dimension.yes": "Yes",
+  "gui.oremine_dimension.no": "No",
+  "message.oremine_dimension.on_cooldown": "The Beacon Vector is recharging. Wait %s before the next flight.",
+  "message.oremine_dimension.warn5": "Warning! Forced evacuation in 5 minutes!",
+  "message.oremine_dimension.warn3": "3 minutes left before returning to your world!",
+  "message.oremine_dimension.evacuated": "Time is up! Emergency evacuation back to your world.",
+  "message.oremine_dimension.left_planet": "You have returned to your world. Beacon Vector cooldown: %s.",
+  "message.oremine_dimension.arrived": "Welcome to %s! Expedition time: 25:00.",
+  "message.oremine_dimension.actionbar": "%s  |  %s left",
+  "message.oremine_dimension.already_on_planet": "You are already on an expedition."
+}

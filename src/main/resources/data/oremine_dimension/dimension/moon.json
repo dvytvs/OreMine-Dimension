@@ -1,0 +1,142 @@
+{
+  "type": "oremine_dimension:moon",
+  "generator": {
+    "type": "oremine_dimension:crater",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "oremine_dimension:moon"
+    },
+    "base_height": 92,
+    "height_variation": 30,
+    "crater_scale": 200.0,
+    "crater_depth": 86.0,
+    "canyon_scale": 300.0,
+    "canyon_depth": 52.0,
+    "strata": [
+      "minecraft:stone",
+      "minecraft:andesite",
+      "minecraft:diorite",
+      "minecraft:tuff",
+      "minecraft:gravel",
+      "minecraft:stone",
+      "minecraft:diorite"
+    ],
+    "strata_thickness": 10,
+    "bedrock": "minecraft:bedrock",
+    "deep_layer": "minecraft:deepslate",
+    "deep_layer_y": 20,
+    "seed": 90210451,
+    "ores": [
+      {
+        "veins": 8,
+        "size": 10,
+        "min_y": -60,
+        "max_y": 130,
+        "targets": [
+          {
+            "state": "minecraft:diamond_ore",
+            "replaceable": [
+              "minecraft:stone",
+              "minecraft:andesite",
+              "minecraft:diorite"
+            ]
+          },
+          {
+            "state": "minecraft:deepslate_diamond_ore",
+            "replaceable": [
+              "minecraft:deepslate"
+            ]
+          }
+        ]
+      },
+      {
+        "veins": 16,
+        "size": 10,
+        "min_y": -60,
+        "max_y": 130,
+        "targets": [
+          {
+            "state": "minecraft:iron_ore",
+            "replaceable": [
+              "minecraft:stone",
+              "minecraft:andesite",
+              "minecraft:diorite"
+            ]
+          },
+          {
+            "state": "minecraft:deepslate_iron_ore",
+            "replaceable": [
+              "minecraft:deepslate"
+            ]
+          }
+        ]
+      },
+      {
+        "veins": 5,
+        "size": 10,
+        "min_y": -60,
+        "max_y": 130,
+        "targets": [
+          {
+            "state": "minecraft:gold_ore",
+            "replaceable": [
+              "minecraft:stone",
+              "minecraft:andesite",
+              "minecraft:diorite"
+            ]
+          },
+          {
+            "state": "minecraft:deepslate_gold_ore",
+            "replaceable": [
+              "minecraft:deepslate"
+            ]
+          }
+        ]
+      },
+      {
+        "veins": 10,
+        "size": 8,
+        "min_y": -60,
+        "max_y": 130,
+        "targets": [
+          {
+            "state": "minecraft:emerald_ore",
+            "replaceable": [
+              "minecraft:stone",
+              "minecraft:andesite",
+              "minecraft:diorite"
+            ]
+          },
+          {
+            "state": "minecraft:deepslate_emerald_ore",
+            "replaceable": [
+              "minecraft:deepslate"
+            ]
+          }
+        ]
+      },
+      {
+        "veins": 12,
+        "size": 12,
+        "min_y": -60,
+        "max_y": 130,
+        "targets": [
+          {
+            "state": "minecraft:coal_ore",
+            "replaceable": [
+              "minecraft:stone",
+              "minecraft:andesite",
+              "minecraft:diorite"
+            ]
+          },
+          {
+            "state": "minecraft:deepslate_coal_ore",
+            "replaceable": [
+              "minecraft:deepslate"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

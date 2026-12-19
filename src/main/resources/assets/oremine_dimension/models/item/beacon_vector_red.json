@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "oremine_dimension:item/beacon_vector_red"
+  }
+}

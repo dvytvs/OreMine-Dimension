@@ -1,0 +1,26 @@
+# OreMine Dimension - neoforge.mods.toml
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+description='''
+OreMine Dimension adds the Beacon Vector block and two new dimensions to explore:
+Mars (yellow dust, weak gravity, huge craters, ancient debris) and
+Moon (dark starry sky, very weak gravity, huge craters, diamonds and emeralds).
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
