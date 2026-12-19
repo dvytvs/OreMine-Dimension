@@ -1,6 +1,6 @@
 <img width="1672" height="941" alt="изображение" src="https://github.com/user-attachments/assets/f3467374-e3b3-4c87-8b8d-422ae740aae1" />
 
-<img width="1024" height="1024" alt="изображение" src="https://github.com/user-attachments/assets/4e742c7d-aef2-4fd1-b2fa-3b428bf78be3" />
+
 
 
 
