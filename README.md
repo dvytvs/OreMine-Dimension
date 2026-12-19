@@ -1,3 +1,9 @@
+<img width="1672" height="941" alt="изображение" src="https://github.com/user-attachments/assets/f3467374-e3b3-4c87-8b8d-422ae740aae1" />
+
+<img width="1024" height="1024" alt="изображение" src="https://github.com/user-attachments/assets/4e742c7d-aef2-4fd1-b2fa-3b428bf78be3" />
+
+
+
 # OreMine Dimension
 
 **OreMine Dimension** — мод для Minecraft на NeoForge, который добавляет в игру **Вектор-маяк**: карманный
@@ -13,6 +19,9 @@
 | Репозиторий | https://github.com/dvytvs/OreMine-Dimension |
 
 ## Содержание
+
+<img width="1920" height="1080" alt="изображение" src="https://github.com/user-attachments/assets/bc5a02e7-3e00-4b79-90d0-8706f6889fc2" />
+
 
 * [Что добавляет мод](#что-добавляет-мод)
 * [Поддерживаемые версии](#поддерживаемые-версии)
@@ -43,6 +52,9 @@
 * Мобы на обеих планетах не спавнятся вообще — планеты только для добычи и исследования.
 * Никаких OpenGL-вызовов и кастомных шейдеров: мод одинаково работает на OpenGL, на новом рендерере 26.2+
   и с VulkanMod.
+
+  <img width="1920" height="1080" alt="изображение" src="https://github.com/user-attachments/assets/6f5275ce-7fd1-4a24-a431-2d594e937aa6" />
+
 
 ## Поддерживаемые версии
 
